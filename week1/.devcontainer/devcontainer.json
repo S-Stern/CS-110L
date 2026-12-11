@@ -1,0 +1,8 @@
+{
+  "name": "Clang Development",
+  "build": {
+    "dockerfile": "Containerfile"
+  },
+  "remoteUser": "vscode",
+  "postCreateCommand": "echo 'Ready to develop!'"
+}
