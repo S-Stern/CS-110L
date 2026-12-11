@@ -4,6 +4,7 @@ RUN apt-get update && apt-get install -y \
     clang \
     clangd \
     clang-format \
+    clang-tidy \
     cmake \
     ninja-build \
     git \
