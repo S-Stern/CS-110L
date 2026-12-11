@@ -2,13 +2,14 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 
 RUN apt-get update && apt-get install -y \
     clang \
-    clangd \
     clang-format \
     clang-tidy \
+    clangd \
     cmake \
-    ninja-build \
-    git \
     curl \
+    git \
+    ninja-build \
+    valgrind \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Helix
