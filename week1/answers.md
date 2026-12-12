@@ -53,3 +53,4 @@ Guard condition:
             exit(1);
         }
 ```
+The observation that making list length a constant modifies this a little, suggesting that the analyser treats variables as mutable (even if they are not in fact mutated) and thus does not assume that their values will match the supplied ones (presuably as a performance optimisaiton, as although in this program they always will, in general that would require dynamic analysis which goes against the purpose of the tool)
