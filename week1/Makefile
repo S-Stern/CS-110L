@@ -9,8 +9,10 @@ PROGS = $(C_PROGS) $(CXX_PROGS)
 CC = clang
 CXX = clang++
 
+# Additional flags to be passed to all compiler programs
+EXTRA_FLAGS = -fsanitize=address,leak,undefined
 # Flags for C compiler:
-CFLAGS = -g -O0 -Wall -Wextra -std=gnu99
+CFLAGS = $(EXTRA_FLAGS) -g -O0 -Wall -Wextra -std=gnu99
 # Explanation of flags:
 # * -g: keep debug symbols in the binary (makes it easier to run in gdb)
 # * -O0: optimization level 0 (turn off most optimizations)
@@ -19,7 +21,7 @@ CFLAGS = -g -O0 -Wall -Wextra -std=gnu99
 # * -std=c11: Use the 1999 C standard with GNU extensions
 
 # Flags for C++ compiler:
-CXXFLAGS = -g -O0 -Wall -Wextra -std=c++17
+CXXFLAGS = $(EXTRA_FLAGS) -g -O0 -Wall -Wextra -std=c++17
 # Explanation of flags:
 # * -g: keep debug symbols in the binary (makes it easier to run in gdb)
 # * -O0: optimization level 0 (turn off most optimizations)
@@ -30,7 +32,7 @@ CXXFLAGS = -g -O0 -Wall -Wextra -std=c++17
 # Flags for the linker. The compiler translates each .c or .cpp file into a
 # compiled "object" file (.o), and the linker takes all the .o files and
 # combines them into an executable.
-LDFLAGS =
+LDFLAGS = $(EXTRA_FLAGS) 
 
 # This fancy Makefile code takes strings like "1-uppercase" and generates file
 # paths like "1-uppercase.c" and "1-uppercase.o"
