@@ -6,3 +6,50 @@ No, because the error is with stack memory access which valgrind cannot track.
 
 # Question 3: Why and how does AddressSanitizer find this error?
 It finds it because it tracks stack memory access, which it does by modifying the program at compile time (as opposed to, for example, valgrind which modifies it only at runtime)
+
+# Question 4: Why does clang-tidy report a false positive null ptr dereference on line 38?
+My initial hypothesis would be that it is because clang-tidy is a syntactic, rather than logical, analyser, and therfore does not know that the list is 10 nodes long.
+Not knowing this, one can see clearly that in the case were the list is less than 10 nodes long there will be a nullprt dereference as the final node will return `NULL` from `curr->next`, which will be dereferenced in the next iteration.
+This seems to be supported both by the trace that clang-tidy v18 outputs (given below), and by the fact that the error is alleviated by exiting early if the node is the last in the list (crude guard condition below)
+Trace:
+```
+CS-110L/week1/2-linkedlist.c:38:16: warning: Access to field 'next' results in a dereference of a null pointer (loaded from variable 'curr') [clang-analyzer-core.NullDereference]
+   38 |         curr = curr->next;
+      |                ^
+CS-110L/week1/2-linkedlist.c:53:25: note: Calling 'make_list'
+   53 |     struct Node* list = make_list();
+      |                         ^~~~~~~~~~~
+CS-110L/week1/2-linkedlist.c:17:5: note: Null pointer value stored to field 'next'
+   17 |     front->next = NULL;
+      |     ^~~~~~~~~~~~~~~~~~
+CS-110L/week1/2-linkedlist.c:21:21: note: Assuming 'i' is >= 'kNumElements'
+   21 |     for (int i = 1; i < kNumElements; i++) {
+      |                     ^~~~~~~~~~~~~~~~
+CS-110L/week1/2-linkedlist.c:21:5: note: Loop condition is false. Execution continues on line 31
+   21 |     for (int i = 1; i < kNumElements; i++) {
+      |     ^
+CS-110L/week1/2-linkedlist.c:53:25: note: Returning from 'make_list'
+   53 |     struct Node* list = make_list();
+      |                         ^~~~~~~~~~~
+CS-110L/week1/2-linkedlist.c:56:5: note: Calling 'swap_tenth_node'
+   56 |     swap_tenth_node(list);
+      |     ^~~~~~~~~~~~~~~~~~~~~
+CS-110L/week1/2-linkedlist.c:37:5: note: Loop condition is true.  Entering loop body
+   37 |     for (int i = 0; i < 10; i++) {
+      |     ^
+CS-110L/week1/2-linkedlist.c:38:9: note: Null pointer value stored to 'curr'
+   38 |         curr = curr->next;
+      |         ^~~~~~~~~~~~~~~~~
+CS-110L/week1/2-linkedlist.c:37:5: note: Loop condition is true.  Entering loop body
+   37 |     for (int i = 0; i < 10; i++) {
+      |     ^
+CS-110L/week1/2-linkedlist.c:38:16: note: Access to field 'next' results in a dereference of a null pointer (loaded from variable 'curr')
+   38 |         curr = curr->next;
+      |                ^~~~
+```
+Guard condition:
+```c
+        if (curr->next == NULL) {
+            exit(1);
+        }
+```
