@@ -70,3 +70,6 @@ A static reading of the code seems to support this, in the code path where there
 # Question 7: Do the sanitisers catch any problems?
 Not on a happy input (such as `hi [hello world]!`), although it should return an issue in the condition described above in Q6.
 Strangely I was not able to elicit the error, although I was able to identify it with valgrind on the hypothesised leaky input.
+
+# Question 8: What input did the fuzzer generate?
+After a billion iterations I decided to stop. My suspicion is that some aspect of the virtualisation, or possible the apple arch, is interfering with the sanitisers.

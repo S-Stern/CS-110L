@@ -12,7 +12,7 @@ CXX = clang++
 # Additional flags to be passed to all compiler programs
 EXTRA_FLAGS = -fsanitize=address,leak,undefined
 # Flags for C compiler:
-CFLAGS = $(EXTRA_FLAGS) -g -O0 -Wall -Wextra -std=gnu99
+CFLAGS = $(EXTRA_FLAGS) -g -O2 -Wall -Wextra -std=gnu99
 # Explanation of flags:
 # * -g: keep debug symbols in the binary (makes it easier to run in gdb)
 # * -O0: optimization level 0 (turn off most optimizations)
