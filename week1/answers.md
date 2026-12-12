@@ -73,3 +73,11 @@ Strangely I was not able to elicit the error, although I was able to identify it
 
 # Question 8: What input did the fuzzer generate?
 After a billion iterations I decided to stop. My suspicion is that some aspect of the virtualisation, or possible the apple arch, is interfering with the sanitisers.
+
+# Question 9: Why don't any of the referenced tools detect the correctness porblem in 4?
+Becuase they are primarily designed to detect saftey issues (e.g. out of bounds, overflow, etc).
+The program does exactly what it is supposed to from a static reading.
+The fact that this is not what the programmer wanted it to do is irrelevant from their perspective.
+
+# Question 10
+https://github.com/analysis-tools-dev/static-analysis
