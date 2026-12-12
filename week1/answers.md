@@ -63,4 +63,10 @@ I would reason that each of these are the last function which held a pointer to 
 In the case of `main` this is fairly straightforward as the curr pointer is directed to the unfreed node during the final iteration at line 64.
 In the case of `make_list` we can see that in `swap_tenth_node` we never actually acquire a pointer to the thenth node, and thus the last time it was referenced would be at creation in `make_list`.
 
+# Question 6: What do sanitisers find during execution on 3?
+A potential memory leak of memory pointed to by `mutable_copy` on line 33.
+A static reading of the code seems to support this, in the code path where there is a `[` but no `]` following it
 
+# Question 7: Do the sanitisers catch any problems?
+Not on a happy input (such as `hi [hello world]!`), although it should return an issue in the condition described above in Q6.
+Strangely I was not able to elicit the error, although I was able to identify it with valgrind on the hypothesised leaky input.
