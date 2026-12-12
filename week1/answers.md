@@ -54,3 +54,13 @@ Guard condition:
         }
 ```
 The observation that making list length a constant modifies this a little, suggesting that the analyser treats variables as mutable (even if they are not in fact mutated) and thus does not assume that their values will match the supplied ones (presuably as a performance optimisaiton, as although in this program they always will, in general that would require dynamic analysis which goes against the purpose of the tool)
+
+# Question 5: What do the sanitizers find during execution on 2?
+2 memory leaks:
+   `main` which is presumably the un-freed tail node
+   `make_list` which I would reason is the node not freed during the replacement operation.
+I would reason that each of these are the last function which held a pointer to the memory reigon.
+In the case of `main` this is fairly straightforward as the curr pointer is directed to the unfreed node during the final iteration at line 64.
+In the case of `make_list` we can see that in `swap_tenth_node` we never actually acquire a pointer to the thenth node, and thus the last time it was referenced would be at creation in `make_list`.
+
+
